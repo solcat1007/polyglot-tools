@@ -31,7 +31,7 @@ jobs:
           (cd go && mkdir -p bin && go build -o bin/tool .)
           (cd rust && cargo build --release && mkdir -p bin && cp target/release/tool bin/tool)
           (cd java && mkdir -p bin && javac -d bin Tool.java)
-          dotnet build csharp/tool.csproj -c Release -o csharp/bin -p:TargetFramework=net8.0
+          dotnet build csharp/tool.csproj -c Release -o csharp/bin
 
       - name: Cross-verify identical algorithm outputs across all 6 languages
         run: |

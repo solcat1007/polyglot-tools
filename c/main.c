@@ -105,8 +105,11 @@ static double from_c(double v, const char *u) {
 }
 static double convert(double v, const char *from, const char *to) {
     char a[32], b[32];
-    for (int i=0; from[i]; i++) a[i] = tolower((unsigned char)from[i]); a[strlen(from)]=0;
-    for (int i=0; to[i]; i++) b[i] = tolower((unsigned char)to[i]); b[strlen(to)]=0;
+    int ia = 0, ib = 0;
+    for (; from[ia] && ia < 31; ia++) a[ia] = (char)tolower((unsigned char)from[ia]);
+    a[ia] = '\0';
+    for (; to[ib] && ib < 31; ib++) b[ib] = (char)tolower((unsigned char)to[ib]);
+    b[ib] = '\0';
     if (is_temp(a) && is_temp(b)) return from_c(to_c(v,a),b);
     int f1,f2;
     double x = lookup(LENGTH, sizeof(LENGTH)/sizeof(Unit), a, &f1);
