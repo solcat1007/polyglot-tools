@@ -204,7 +204,7 @@ public:
         if (!label.empty()) std::cout << label << "\n";
         for (const auto& row : board_) {
             std::cout << " ";
-            for (int v : row) std::cout << std::setw(4) << v;
+            for (int v : row) std::cout << " " << std::setw(4) << v;
             std::cout << "\n";
         }
     }
