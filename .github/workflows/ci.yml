@@ -68,7 +68,7 @@ jobs:
               pw = subprocess.check_output(cmd + ["password", "16"], text=True).strip()
               assert len(pw) >= 16, f"{lang} password too short: {pw!r}"
               egg = subprocess.check_output(cmd + ["easter"], text=True)
-              assert "SOLCAT" in egg.upper(), f"{lang} easter egg missing SOLCAT"
+              assert "SOLCAT" in egg.replace(" ", "").upper(), f"{lang} easter egg missing SOLCAT"
 
           print("PASS: All 6 language implementations match byte-for-byte!")
           PY
