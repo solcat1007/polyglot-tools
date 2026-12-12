@@ -1,0 +1,73 @@
+name: 6-Language Polyglot Verification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-and-cross-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.22"
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "17"
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Compile all 6 CLI implementations (C, C++, Go, Rust, Java, C#)
+        run: |
+          make -C c
+          cmake -S cpp -B cpp/build && cmake --build cpp/build
+          (cd go && mkdir -p bin && go build -o bin/tool .)
+          (cd rust && cargo build --release && mkdir -p bin && cp target/release/tool bin/tool)
+          (cd java && mkdir -p bin && javac -d bin Tool.java)
+          dotnet build csharp/tool.csproj -c Release -o csharp/bin -p:TargetFramework=net8.0
+
+      - name: Cross-verify identical algorithm outputs across all 6 languages
+        run: |
+          python3 - <<'PY'
+          import subprocess
+
+          runners = {
+              "C":      ["./c/bin/tool"],
+              "C++":    ["./cpp/build/bin/tool"],
+              "Go":     ["./go/bin/tool"],
+              "Rust":   ["./rust/bin/tool"],
+              "Java":   ["java", "-cp", "java/bin", "Tool"],
+              "C#":     ["./csharp/bin/tool"],
+          }
+
+          cases = [
+              ["calc", "1+2*(3-4)"],
+              ["convert", "100", "cm", "m"],
+              ["convert", "212", "f", "c"],
+              ["2048", "left"],
+          ]
+
+          for args in cases:
+              outputs = {}
+              for lang, cmd in runners.items():
+                  out = subprocess.check_output(cmd + args, text=True).strip()
+                  outputs[lang] = out
+              unique = set(outputs.values())
+              print(f"Case {' '.join(args)} -> {next(iter(unique))!r}")
+              assert len(unique) == 1, f"Mismatch across languages for {args}: {outputs}"
+
+          for lang, cmd in runners.items():
+              pw = subprocess.check_output(cmd + ["password", "16"], text=True).strip()
+              assert len(pw) >= 16, f"{lang} password too short: {pw!r}"
+              egg = subprocess.check_output(cmd + ["easter"], text=True)
+              assert "SOLCAT" in egg.upper(), f"{lang} easter egg missing SOLCAT"
+
+          print("PASS: All 6 language implementations match byte-for-byte!")
+          PY

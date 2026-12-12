@@ -1,5 +1,9 @@
 # SOLCAT POLYGLOT TOOLS — 同一套工具的多语言实现
 
+[![6-Language CI](https://github.com/solcat1007/polyglot-tools/actions/workflows/ci.yml/badge.svg)](https://github.com/solcat1007/polyglot-tools/actions/workflows/ci.yml)
+![Languages](https://img.shields.io/badge/languages-Go%20%7C%20C%20%7C%20C%2B%2B%20%7C%20C%23%20%7C%20Rust%20%7C%20Java%20%7C%20Android-blue)
+![License](https://img.shields.io/badge/license-MIT-green)
+
 本项目把**同一套核心工具**用多种编程语言各写了一遍：计算器（四则运算 + 括号表达式）、单位换算（长度/重量/温度）、密码生成器、2048 游戏逻辑。所有实现的算法逻辑保持一致，结果可互相对照。命令行版本均支持彩蛋参数 `easter`（或输入 `solcat`）输出 ASCII 署名 `SOLCAT POLYGLOT TOOLS`。
 
 ## 总览

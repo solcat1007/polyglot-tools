@@ -1,0 +1,21 @@
+# Compiled binaries and build directories
+*/bin/
+cpp/build/
+csharp/obj/
+rust/target/
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+
+# Object & bytecode files
+*.o
+*.obj
+*.exe
+*.out
+*.class
+*.jar
+
+# OS metadata
+.DS_Store
+Thumbs.db
